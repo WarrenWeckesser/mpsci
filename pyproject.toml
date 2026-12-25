@@ -7,13 +7,12 @@ dependencies = [
 description = "Assorted statistical and mathematical functions implemented using mpmath."
 readme = "README.md"
 requires-python = ">=3.10"
-license = {text = "BSD-2-Clause"}
+license = "BSD-2-Clause"
 authors = [
   {name = 'Warren Weckesser', email = 'warren.weckesser+mpsci@gmail.com'},
 ]
 classifiers = [
     "Development Status :: 2 - Pre-Alpha",
-    "License :: OSI Approved :: BSD License",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.10",
