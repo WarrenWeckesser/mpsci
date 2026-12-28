@@ -1,4 +1,5 @@
 import math
+import pytest
 from mpmath import mp
 from mpsci.stats import odds_ratio
 
@@ -97,3 +98,26 @@ def test_odds_ratio_with_r_fisher_test():
     ci = result.odds_ratio_ci(0.95)
     assert mp.almosteq(ci.low, 0.6057588, rel_eps=2e-4)
     assert ci.high == mp.inf
+
+
+# Reference values computed with scipy, e.g.
+#
+#    >>> from scipy.stats.contingency import odds_ratio
+#    >>> result = odds_ratio([[7, 11], [6, 21]], kind='sample')
+#    >>> result.confidence_interval(0.95, alternative='two-sided')
+#    ConfidenceInterval(low=np.float64(0.5998011909464169),
+#                       high=np.float64(8.270646801860147))
+#
+@pytest.mark.parametrize(
+    'alternative, low, high',
+    [('two-sided', 0.5998011909464169, 8.270646801860147),
+     ('less', 0, 6.697861501924225),
+     ('greater', 0.7406459211238873, mp.inf)]
+)
+@mp.workdps(40)
+def test_sample_odds_ratio_ci_with_scipy(alternative, low, high):
+    table = [[7, 11], [6, 21]]
+    result = odds_ratio(table, kind='sample', alternative=alternative)
+    ci = result.odds_ratio_ci(0.95)
+    assert mp.almosteq(ci.low, low, rel_eps=1e-13)
+    assert mp.almosteq(ci.high, high, rel_eps=1e-13)
