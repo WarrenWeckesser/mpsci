@@ -194,7 +194,7 @@ def _sample_odds_ratio_ci(table, confidence_level,
     oddsratio = _sample_odds_ratio(table)
     log_or = mp.log(oddsratio)
     a, b, c, d = _unpack_table_to_mpf(table)
-    se = mp.sqrt(sum(1/a + 1/b + 1/c + 1/d))
+    se = mp.sqrt(1/a + 1/b + 1/c + 1/d)
     if alternative == 'less':
         z = normal.invcdf(confidence_level)
         loglow = mp.ninf
