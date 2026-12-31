@@ -50,10 +50,10 @@ def mean(x, weights=None):
     with mp.extraprec(16):
         if weights is None:
             return mp.fsum(x) / len(x)
-        if mp.fsum(weights) == 0:
+        wsum = mp.fsum(weights)
+        if wsum == 0:
             raise ZeroDivisionError('sum(weights) must be nonzero.')
-        return (mp.fsum(t*w for t, w in zip(x, weights)) /
-                mp.fsum(weights))
+        return mp.fdot(x, weights) / wsum
 
 
 def var(x, ddof=0):

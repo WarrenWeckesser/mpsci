@@ -15,6 +15,25 @@ def test_mean():
 
 
 @mp.workdps(50)
+@pytest.mark.parametrize('x', [2.0**600, 2.0**-600])
+def test_mean_weighted_float_range(x):
+    # The product overflows or underflows in binary64, but the mean is x.
+    assert mean([x], weights=[x]) == x
+
+
+@mp.workdps(50)
+def test_mean_weighted_cancellation():
+    # (n - 1)*(n + 1) - n*n = -1, and the weights sum to 1.
+    n = 2.0**27
+    assert mean([n - 1, n], weights=[n + 1, -n]) == -1
+
+
+def test_mean_zero_sum_weights():
+    with pytest.raises(ZeroDivisionError, match='must be nonzero'):
+        mean([1, 2], weights=[1, -1])
+
+
+@mp.workdps(50)
 def test_var():
     with mp.extraprec(16):
         assert mp.almosteq(var([2, 4, 6]), mp.mpf('8/3'))
